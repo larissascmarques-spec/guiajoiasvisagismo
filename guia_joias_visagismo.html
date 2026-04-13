@@ -1,0 +1,860 @@
+
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Jost:wght@300;400;500&display=swap');
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --gold: #C9A84C;
+    --gold-light: #E8D5A3;
+    --gold-dark: #8A6B28;
+    --rose: #C97B84;
+    --cream: #FAF6F0;
+    --ink: #1A1410;
+    --muted: #7A6A5A;
+    --surface: #F5EFE6;
+    --border: rgba(180, 140, 80, 0.25);
+  }
+
+  body { background: transparent; }
+
+  .wrap {
+    font-family: 'Jost', sans-serif;
+    background: var(--cream);
+    color: var(--ink);
+    padding: 2.5rem 2rem 3rem;
+    max-width: 860px;
+    margin: 0 auto;
+    border: 0.5px solid var(--border);
+    border-radius: 4px;
+  }
+
+  .brand-bar {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 2rem;
+    padding-bottom: 1.25rem;
+    border-bottom: 0.5px solid var(--border);
+  }
+
+  .brand-icon {
+    width: 28px; height: 28px;
+    background: var(--gold);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .brand-icon svg { width: 14px; height: 14px; fill: #fff; }
+
+  .brand-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 13px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold-dark);
+    font-weight: 500;
+  }
+
+  .hero-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2.1rem;
+    font-weight: 600;
+    line-height: 1.15;
+    color: var(--ink);
+    margin-bottom: 0.5rem;
+  }
+
+  .hero-sub {
+    font-size: 14px;
+    color: var(--muted);
+    font-weight: 300;
+    letter-spacing: 0.03em;
+    margin-bottom: 2rem;
+    line-height: 1.6;
+    max-width: 560px;
+  }
+
+  .tabs {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+    margin-bottom: 2rem;
+  }
+
+  .tab-btn {
+    font-family: 'Jost', sans-serif;
+    font-size: 12px;
+    font-weight: 400;
+    letter-spacing: 0.08em;
+    padding: 7px 16px;
+    border: 0.5px solid var(--border);
+    background: transparent;
+    color: var(--muted);
+    cursor: pointer;
+    border-radius: 2px;
+    transition: all 0.2s;
+    text-transform: uppercase;
+  }
+
+  .tab-btn:hover { background: var(--surface); color: var(--ink); }
+
+  .tab-btn.active {
+    background: var(--gold);
+    color: #fff;
+    border-color: var(--gold);
+  }
+
+  .panel { display: none; }
+  .panel.active { display: block; }
+
+  .face-header {
+    display: flex;
+    align-items: flex-start;
+    gap: 1.5rem;
+    margin-bottom: 1.75rem;
+  }
+
+  .face-svg-wrap {
+    flex-shrink: 0;
+  }
+
+  .face-info h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.6rem;
+    font-weight: 600;
+    color: var(--ink);
+    margin-bottom: 0.2rem;
+  }
+
+  .face-tagline {
+    font-style: italic;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1rem;
+    color: var(--gold-dark);
+    margin-bottom: 0.6rem;
+  }
+
+  .face-desc {
+    font-size: 13.5px;
+    color: var(--muted);
+    line-height: 1.65;
+    font-weight: 300;
+    max-width: 460px;
+  }
+
+  .section-label {
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+    font-weight: 500;
+    margin-bottom: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .section-label::after {
+    content: '';
+    flex: 1;
+    height: 0.5px;
+    background: var(--border);
+  }
+
+  .items-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 12px;
+    margin-bottom: 2rem;
+  }
+
+  .item-card {
+    background: #fff;
+    border: 0.5px solid var(--border);
+    border-radius: 4px;
+    padding: 1rem;
+    position: relative;
+  }
+
+  .item-card .item-icon {
+    width: 40px; height: 40px;
+    margin-bottom: 8px;
+  }
+
+  .item-card h4 {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--ink);
+    margin-bottom: 4px;
+  }
+
+  .item-card p {
+    font-size: 12px;
+    color: var(--muted);
+    line-height: 1.5;
+    font-weight: 300;
+  }
+
+  .badge {
+    display: inline-block;
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    padding: 2px 8px;
+    border-radius: 2px;
+    margin-bottom: 6px;
+  }
+
+  .badge-yes {
+    background: #EAF3DE;
+    color: #3B6D11;
+  }
+
+  .badge-no {
+    background: #FCEBEB;
+    color: #A32D2D;
+  }
+
+  .dos-donts {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-bottom: 2rem;
+  }
+
+  .do-card, .dont-card {
+    border-radius: 4px;
+    padding: 1rem 1.1rem;
+    border: 0.5px solid;
+  }
+
+  .do-card {
+    background: #EAF3DE;
+    border-color: #C0DD97;
+  }
+
+  .dont-card {
+    background: #FCEBEB;
+    border-color: #F7C1C1;
+  }
+
+  .do-card h5 {
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: #3B6D11;
+    font-weight: 500;
+    margin-bottom: 8px;
+    display: flex; align-items: center; gap: 6px;
+  }
+
+  .dont-card h5 {
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: #A32D2D;
+    font-weight: 500;
+    margin-bottom: 8px;
+    display: flex; align-items: center; gap: 6px;
+  }
+
+  .do-card li, .dont-card li {
+    font-size: 12.5px;
+    line-height: 1.55;
+    color: var(--ink);
+    margin-left: 14px;
+    margin-bottom: 4px;
+    font-weight: 300;
+  }
+
+  .tip-box {
+    background: var(--surface);
+    border-left: 2px solid var(--gold);
+    border-radius: 0 4px 4px 0;
+    padding: 0.9rem 1.1rem;
+    margin-bottom: 1.5rem;
+    font-size: 13px;
+    color: var(--muted);
+    line-height: 1.6;
+    font-style: italic;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1rem;
+  }
+
+  .tip-box strong {
+    font-weight: 600;
+    color: var(--gold-dark);
+    font-style: normal;
+  }
+
+  .divider {
+    height: 0.5px;
+    background: var(--border);
+    margin: 1.75rem 0;
+  }
+
+  @media (max-width: 540px) {
+    .face-header { flex-direction: column; }
+    .dos-donts { grid-template-columns: 1fr; }
+    .hero-title { font-size: 1.6rem; }
+  }
+</style>
+
+<div class="wrap">
+  <div class="brand-bar">
+    <div class="brand-icon">
+      <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 14H9V8h2v8zm4 0h-2V8h2v8z"/></svg>
+    </div>
+    <span class="brand-name">Vizo App — Guia de Visagismo</span>
+  </div>
+
+  <div class="hero-title">Joias &amp; Acessórios<br>por Formato de Rosto</div>
+  <div class="hero-sub">Selecione o formato revelado pela Inteligência Artificial e descubra exatamente quais brincos, colares e óculos harmonizam com a sua estrutura facial.</div>
+
+  <div class="tabs">
+    <button class="tab-btn active" onclick="showPanel('oval')">Oval</button>
+    <button class="tab-btn" onclick="showPanel('redondo')">Redondo</button>
+    <button class="tab-btn" onclick="showPanel('quadrado')">Quadrado</button>
+    <button class="tab-btn" onclick="showPanel('coracao')">Coração</button>
+    <button class="tab-btn" onclick="showPanel('losango')">Losango</button>
+    <button class="tab-btn" onclick="showPanel('retangular')">Retangular</button>
+  </div>
+
+  <!-- OVAL -->
+  <div class="panel active" id="panel-oval">
+    <div class="face-header">
+      <div class="face-svg-wrap">
+        <svg width="72" height="90" viewBox="0 0 72 90" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <ellipse cx="36" cy="45" rx="28" ry="38" fill="#FAF0E4" stroke="#C9A84C" stroke-width="1.5"/>
+          <line x1="36" y1="7" x2="36" y2="83" stroke="#C9A84C" stroke-width="0.5" stroke-dasharray="3 3" opacity="0.4"/>
+          <line x1="8" y1="45" x2="64" y2="45" stroke="#C9A84C" stroke-width="0.5" stroke-dasharray="3 3" opacity="0.4"/>
+        </svg>
+      </div>
+      <div class="face-info">
+        <h2>Rosto Oval</h2>
+        <div class="face-tagline">O formato curinga da harmonia facial</div>
+        <div class="face-desc">O rosto oval é proporcional em todas as direções — levemente mais largo na testa do que no queixo, com maçãs do rosto suavemente proeminentes. É o formato considerado mais equilibrado, o que dá liberdade quase total na escolha dos acessórios.</div>
+      </div>
+    </div>
+
+    <div class="section-label">Brincos recomendados</div>
+    <div class="items-grid">
+      <div class="item-card">
+        <span class="badge badge-yes">Excelente</span>
+        <h4>Argola média</h4>
+        <p>Entre 3 e 5 cm de diâmetro. Realça as curvas naturais do rosto sem exagerar nenhuma proporção.</p>
+      </div>
+      <div class="item-card">
+        <span class="badge badge-yes">Ótimo</span>
+        <h4>Geométrico estruturado</h4>
+        <p>Triângulos, quadrados e formas angulares adicionam contraste interessante à suavidade do oval.</p>
+      </div>
+      <div class="item-card">
+        <span class="badge badge-yes">Ótimo</span>
+        <h4>Gota e chandelier</h4>
+        <p>Acompanham o alongamento natural do rosto, criando elegância e proporção perfeita.</p>
+      </div>
+      <div class="item-card">
+        <span class="badge badge-yes">Clássico</span>
+        <h4>Pérola ou botão</h4>
+        <p>Peças coladas na orelha funcionam bem no dia a dia — não disputam protagonismo com o rosto.</p>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+    <div class="section-label">Colares</div>
+    <div class="items-grid">
+      <div class="item-card">
+        <span class="badge badge-yes">Versátil</span>
+        <h4>Choker e gargantilha</h4>
+        <p>Valoriza o pescoço sem encurtar visualmente. Funciona bem com decotes em V ou redondo.</p>
+      </div>
+      <div class="item-card">
+        <span class="badge badge-yes">Elegante</span>
+        <h4>Colar longo (sautoir)</h4>
+        <p>Cria linha vertical que alonga ainda mais a silhueta. Ótimo para looks sofisticados e casuais.</p>
+      </div>
+      <div class="item-card">
+        <span class="badge badge-yes">Moderno</span>
+        <h4>Layers (sobrepostos)</h4>
+        <p>O rosto oval suporta bem o volume de múltiplas correntes — aposte em 2 ou 3 comprimentos diferentes.</p>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+    <div class="section-label">Óculos</div>
+    <div class="dos-donts">
+      <div class="do-card">
+        <h5>Use</h5>
+        <ul>
+          <li>Wayfarer e retangular</li>
+          <li>Aviador clássico</li>
+          <li>Gatinho (cat-eye)</li>
+          <li>Redondo e oval</li>
+          <li>Hexagonal e clubmaster</li>
+        </ul>
+      </div>
+      <div class="dont-card">
+        <h5>Evite</h5>
+        <ul>
+          <li>Óculos muito pequenos que se perdem no rosto</li>
+          <li>Armações muito pesadas que encurtam o rosto</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="tip-box">
+      <strong>Olhar clínico:</strong> O rosto oval tem a vantagem de não precisar "corrigir" nada — mas isso não significa usar qualquer coisa. A escolha inteligente é usar acessórios que <em>amplificam</em> a beleza natural: prefira peças com personalidade, pois o formato suporta ousadia que outros rostos não tolerariam.
+    </div>
+  </div>
+
+  <!-- REDONDO -->
+  <div class="panel" id="panel-redondo">
+    <div class="face-header">
+      <div class="face-svg-wrap">
+        <svg width="80" height="80" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="40" cy="40" r="34" fill="#FAF0E4" stroke="#C9A84C" stroke-width="1.5"/>
+          <line x1="40" y1="6" x2="40" y2="74" stroke="#C9A84C" stroke-width="0.5" stroke-dasharray="3 3" opacity="0.4"/>
+          <line x1="6" y1="40" x2="74" y2="40" stroke="#C9A84C" stroke-width="0.5" stroke-dasharray="3 3" opacity="0.4"/>
+        </svg>
+      </div>
+      <div class="face-info">
+        <h2>Rosto Redondo</h2>
+        <div class="face-tagline">O segredo é criar linhas que alonguem</div>
+        <div class="face-desc">Caracterizado pela largura e altura semelhantes, com bochechas cheias e queixo arredondado. O objetivo do visagismo aqui é criar ilusão de comprimento e angulosidade, afastando o olhar das laterais.</div>
+      </div>
+    </div>
+
+    <div class="section-label">Brincos recomendados</div>
+    <div class="items-grid">
+      <div class="item-card">
+        <span class="badge badge-yes">Ideal</span>
+        <h4>Brinco longo (pendente)</h4>
+        <p>Cai abaixo do queixo e cria linha vertical que alonga visualmente o rosto. É a escolha mais estratégica.</p>
+      </div>
+      <div class="item-card">
+        <span class="badge badge-yes">Ótimo</span>
+        <h4>Gota e lágrima</h4>
+        <p>Formato naturalmente alongado que guia o olhar para baixo, criando percepção de maior comprimento facial.</p>
+      </div>
+      <div class="item-card">
+        <span class="badge badge-yes">Bom</span>
+        <h4>Geométrico angular</h4>
+        <p>Retângulos e losangos contrastam com a suavidade do rosto redondo e adicionam estrutura visual.</p>
+      </div>
+      <div class="item-card">
+        <span class="badge badge-no">Evitar</span>
+        <h4>Argola grande e redonda</h4>
+        <p>Repete a curva do rosto, ampliando a percepção de largura. Também evite brincos muito volumosos.</p>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+    <div class="section-label">Colares</div>
+    <div class="items-grid">
+      <div class="item-card">
+        <span class="badge badge-yes">Estratégico</span>
+        <h4>Colar longo em V</h4>
+        <p>Cria linha em V a partir do pescoço, alongando toda a parte superior do corpo. Combinado com decote em V, é imbatível.</p>
+      </div>
+      <div class="item-card">
+        <span class="badge badge-yes">Bom</span>
+        <h4>Corrente fina e longa</h4>
+        <p>Discreta e eficiente — adiciona comprimento sem volume extra ao look.</p>
+      </div>
+      <div class="item-card">
+        <span class="badge badge-no">Evitar</span>
+        <h4>Choker e gargantilha</h4>
+        <p>Colares curtos cortam o pescoço visualmente, realçando a largura e encurtando ainda mais o rosto.</p>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+    <div class="section-label">Óculos</div>
+    <div class="dos-donts">
+      <div class="do-card">
+        <h5>Use</h5>
+        <ul>
+          <li>Retangular — cria ângulos</li>
+          <li>Wayfarer com cantos quadrados</li>
+          <li>Gatinho (cat-eye) com aba levantada</li>
+          <li>Browline e clubmaster</li>
+          <li>Armações altas verticalmente</li>
+        </ul>
+      </div>
+      <div class="dont-card">
+        <h5>Evite</h5>
+        <ul>
+          <li>Óculos redondos</li>
+          <li>Óculos pequenos ou ovalados</li>
+          <li>Armações sem estrutura nas laterais</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="tip-box">
+      <strong>Olhar clínico:</strong> O rosto redondo tem uma doçura muito especial — o erro é tentar "apagar" isso. O visagismo correto não esconde: ele <em>equilibra</em>. Use brincos longos que criam a linha vertical, mas escolha materiais e detalhes que celebrem sua feminilidade. Ouro rosê com pedras suaves funciona melhor do que estruturas frias e duras.
+    </div>
+  </div>
+
+  <!-- QUADRADO -->
+  <div class="panel" id="panel-quadrado">
+    <div class="face-header">
+      <div class="face-svg-wrap">
+        <svg width="76" height="82" viewBox="0 0 76 82" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="6" y="8" width="64" height="66" rx="10" fill="#FAF0E4" stroke="#C9A84C" stroke-width="1.5"/>
+          <line x1="38" y1="8" x2="38" y2="74" stroke="#C9A84C" stroke-width="0.5" stroke-dasharray="3 3" opacity="0.4"/>
+          <line x1="6" y1="41" x2="70" y2="41" stroke="#C9A84C" stroke-width="0.5" stroke-dasharray="3 3" opacity="0.4"/>
+        </svg>
+      </div>
+      <div class="face-info">
+        <h2>Rosto Quadrado</h2>
+        <div class="face-tagline">Suavizar sem perder a força</div>
+        <div class="face-desc">Fronte larga, mandíbula angular e definida, com medidas similares em largura e comprimento. O visagismo trabalha para suavizar os ângulos com curvas e linhas diagonais, sem apagar a personalidade marcante desse formato.</div>
+      </div>
+    </div>
+
+    <div class="section-label">Brincos recomendados</div>
+    <div class="items-grid">
+      <div class="item-card">
+        <span class="badge badge-yes">Ideal</span>
+        <h4>Argola oval</h4>
+        <p>A forma ovalada contrasta suavemente com a mandíbula quadrada. Escolha argolas mais altas do que largas.</p>
+      </div>
+      <div class="item-card">
+        <span class="badge badge-yes">Ótimo</span>
+        <h4>Pendente com movimento</h4>
+        <p>Brincos que se movem (flores, correntes, franjas) criam dinâmica visual que suaviza a estrutura rígida.</p>
+      </div>
+      <div class="item-card">
+        <span class="badge badge-yes">Bom</span>
+        <h4>Gota e pétala</h4>
+        <p>Formas orgânicas e curvas equilibram a geometria marcante do rosto. Funciona bem em ouro e prata.</p>
+      </div>
+      <div class="item-card">
+        <span class="badge badge-no">Evitar</span>
+        <h4>Geométrico quadrado</h4>
+        <p>Repete o ângulo da mandíbula e torna o rosto ainda mais anguloso. Evite também argolas com cantos retos.</p>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+    <div class="section-label">Colares</div>
+    <div class="items-grid">
+      <div class="item-card">
+        <span class="badge badge-yes">Estratégico</span>
+        <h4>Colar em V ou gota</h4>
+        <p>Cria linha diagonal que quebra a horizontalidade da mandíbula. Prefira colares com pingente central em V.</p>
+      </div>
+      <div class="item-card">
+        <span class="badge badge-yes">Elegante</span>
+        <h4>Correntes longas e finas</h4>
+        <p>Adicionam verticalidade sem criar blocos visuais na altura da mandíbula.</p>
+      </div>
+      <div class="item-card">
+        <span class="badge badge-no">Evitar</span>
+        <h4>Colares largos e rígidos</h4>
+        <p>Colares tipo placa ou choker muito estruturado reforçam a horizontalidade do rosto quadrado.</p>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+    <div class="section-label">Óculos</div>
+    <div class="dos-donts">
+      <div class="do-card">
+        <h5>Use</h5>
+        <ul>
+          <li>Redondo e oval</li>
+          <li>Gatinho com ponta arredondada</li>
+          <li>Armações finas e leves</li>
+          <li>Sem cantos marcados nas hastes</li>
+        </ul>
+      </div>
+      <div class="dont-card">
+        <h5>Evite</h5>
+        <ul>
+          <li>Wayfarer com cantos retos</li>
+          <li>Retangular e quadrado</li>
+          <li>Armações pesadas com bordas angulosas</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="tip-box">
+      <strong>Olhar clínico:</strong> O rosto quadrado transmite poder e presença — não é algo a "consertar". A escolha certa de acessórios revela elegância <em>sem</em> apagar a força. Mulheres com esse formato costumam ter personalidade marcante: curvas suaves nos acessórios criam o contraste perfeito entre força e feminilidade.
+    </div>
+  </div>
+
+  <!-- CORAÇÃO -->
+  <div class="panel" id="panel-coracao">
+    <div class="face-header">
+      <div class="face-svg-wrap">
+        <svg width="76" height="90" viewBox="0 0 76 90" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M38 80 C10 55, 4 30, 4 22 Q4 8 20 8 Q30 8 38 18 Q46 8 56 8 Q72 8 72 22 C72 30 66 55 38 80Z" fill="#FAF0E4" stroke="#C9A84C" stroke-width="1.5"/>
+          <line x1="38" y1="8" x2="38" y2="80" stroke="#C9A84C" stroke-width="0.5" stroke-dasharray="3 3" opacity="0.4"/>
+          <line x1="10" y1="30" x2="66" y2="30" stroke="#C9A84C" stroke-width="0.5" stroke-dasharray="3 3" opacity="0.4"/>
+        </svg>
+      </div>
+      <div class="face-info">
+        <h2>Rosto Coração</h2>
+        <div class="face-tagline">Equilibrar testa larga com queixo fino</div>
+        <div class="face-desc">Fronte ampla, maçãs do rosto proeminentes e queixo estreito e pontudo. O visagismo trabalha para equilibrar as partes — adicionar volume na base e amenizar a largura da testa.</div>
+      </div>
+    </div>
+
+    <div class="section-label">Brincos recomendados</div>
+    <div class="items-grid">
+      <div class="item-card">
+        <span class="badge badge-yes">Ideal</span>
+        <h4>Triângulo invertido</h4>
+        <p>Brincos mais largos na base do que no topo adicionam volume visual na altura do queixo — exatamente onde o rosto precisa.</p>
+      </div>
+      <div class="item-card">
+        <span class="badge badge-yes">Ótimo</span>
+        <h4>Chandelier e leque</h4>
+        <p>Peças que abrem para baixo compensam o afunilamento do rosto. Adornam sem sobrecarregar a testa.</p>
+      </div>
+      <div class="item-card">
+        <span class="badge badge-yes">Bom</span>
+        <h4>Pendente com volume</h4>
+        <p>Brincos que acumulam peso e volume na ponta adicionam massa visual onde o rosto é mais estreito.</p>
+      </div>
+      <div class="item-card">
+        <span class="badge badge-no">Evitar</span>
+        <h4>Argola grande / triangular</h4>
+        <p>Peças largas na altura das maçãs realçam a largura da parte superior. Evite também brincos em triângulo com base no topo.</p>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+    <div class="section-label">Colares</div>
+    <div class="items-grid">
+      <div class="item-card">
+        <span class="badge badge-yes">Estratégico</span>
+        <h4>Colar em U e gota</h4>
+        <p>Colares com pingente em forma de gota ou semi-circular criam volume na linha do colo, equilibrando a base do rosto.</p>
+      </div>
+      <div class="item-card">
+        <span class="badge badge-yes">Elegante</span>
+        <h4>Colar curto com pingente</h4>
+        <p>Um colar com pingente central atrai o olhar para o centro e para baixo, distanciando a atenção da testa.</p>
+      </div>
+      <div class="item-card">
+        <span class="badge badge-no">Evitar</span>
+        <h4>Choker sem pingente</h4>
+        <p>Desenha uma linha horizontal logo abaixo do queixo, criando marcação que evidencia o afunilamento.</p>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+    <div class="section-label">Óculos</div>
+    <div class="dos-donts">
+      <div class="do-card">
+        <h5>Use</h5>
+        <ul>
+          <li>Aviador — alarga a parte inferior</li>
+          <li>Oval e redondo</li>
+          <li>Armações mais largas na parte de baixo</li>
+          <li>Armações finas na parte superior</li>
+        </ul>
+      </div>
+      <div class="dont-card">
+        <h5>Evite</h5>
+        <ul>
+          <li>Gatinho muito exagerado</li>
+          <li>Armações pesadas na barra superior</li>
+          <li>Browline escuro e grosso</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="tip-box">
+      <strong>Olhar clínico:</strong> O rosto coração tem uma delicadeza especial no queixo que é absolutamente charmosa. O truque profissional é deslocar o foco: use brincos que "abrem" embaixo e colares que atraem o olhar para o centro. Peças em ouro rosê com detalhes delicados funcionam excepcionalmente bem nesse formato.
+    </div>
+  </div>
+
+  <!-- LOSANGO -->
+  <div class="panel" id="panel-losango">
+    <div class="face-header">
+      <div class="face-svg-wrap">
+        <svg width="72" height="92" viewBox="0 0 72 92" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <polygon points="36,4 68,46 36,88 4,46" fill="#FAF0E4" stroke="#C9A84C" stroke-width="1.5"/>
+          <line x1="36" y1="4" x2="36" y2="88" stroke="#C9A84C" stroke-width="0.5" stroke-dasharray="3 3" opacity="0.4"/>
+          <line x1="4" y1="46" x2="68" y2="46" stroke="#C9A84C" stroke-width="0.5" stroke-dasharray="3 3" opacity="0.4"/>
+        </svg>
+      </div>
+      <div class="face-info">
+        <h2>Rosto Losango</h2>
+        <div class="face-tagline">Ampliar testa e queixo, suavizar maçãs</div>
+        <div class="face-desc">Maçãs do rosto são o ponto mais largo, com testa estreita e queixo fino. É o formato mais raro. O visagismo trabalha para adicionar largura visual na testa e no queixo enquanto suaviza a proeminência das maçãs.</div>
+      </div>
+    </div>
+
+    <div class="section-label">Brincos recomendados</div>
+    <div class="items-grid">
+      <div class="item-card">
+        <span class="badge badge-yes">Ideal</span>
+        <h4>Argola fina e discreta</h4>
+        <p>Nem muito grande (que alarga as maçãs) nem muito pequena. A argola média e fina é perfeita para esse formato.</p>
+      </div>
+      <div class="item-card">
+        <span class="badge badge-yes">Ótimo</span>
+        <h4>Ear cuff e piercing de hélice</h4>
+        <p>Peças na parte superior da orelha adicionam largura visual à altura da testa — exatamente o que o losango precisa.</p>
+      </div>
+      <div class="item-card">
+        <span class="badge badge-yes">Bom</span>
+        <h4>Pendente fino e longo</h4>
+        <p>Cria verticalidade sem adicionar volume horizontal nas maçãs. Escolha peças discretas, não volumosas.</p>
+      </div>
+      <div class="item-card">
+        <span class="badge badge-no">Evitar</span>
+        <h4>Argola grande e volumosa</h4>
+        <p>Peças largas na altura das maçãs amplificam ainda mais a largura do ponto já mais proeminente do rosto.</p>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+    <div class="section-label">Colares</div>
+    <div class="items-grid">
+      <div class="item-card">
+        <span class="badge badge-yes">Estratégico</span>
+        <h4>Choker com detalhes</h4>
+        <p>Um choker com textura ou pedras adiciona volume na base do rosto, equilibrando o queixo estreito.</p>
+      </div>
+      <div class="item-card">
+        <span class="badge badge-yes">Bom</span>
+        <h4>Colar curto com volume</h4>
+        <p>Colares bib ou com camadas curtas criam "base" visual que amplia a percepção do queixo.</p>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+    <div class="section-label">Óculos</div>
+    <div class="dos-donts">
+      <div class="do-card">
+        <h5>Use</h5>
+        <ul>
+          <li>Oval e retangular com topo reto</li>
+          <li>Armações que somam largura na parte superior</li>
+          <li>Browline — engrandece a testa</li>
+          <li>Gatinho suave</li>
+        </ul>
+      </div>
+      <div class="dont-card">
+        <h5>Evite</h5>
+        <ul>
+          <li>Armações sem aro (frameless)</li>
+          <li>Óculos redondos na altura das maçãs</li>
+          <li>Hastes muito finas que somem no rosto</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="tip-box">
+      <strong>Olhar clínico:</strong> O rosto losango tem maçãs do rosto sculpted que muitas pessoas pagam para conseguir com procedimentos. O desafio é apenas não sobrepor largura onde já existe. Peças no topo da orelha são um recurso elegante e pouco óbvio — um ear cuff delicado faz mais do que qualquer argola grande nesse formato.
+    </div>
+  </div>
+
+  <!-- RETANGULAR -->
+  <div class="panel" id="panel-retangular">
+    <div class="face-header">
+      <div class="face-svg-wrap">
+        <svg width="62" height="92" viewBox="0 0 62 92" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="5" y="5" width="52" height="82" rx="10" fill="#FAF0E4" stroke="#C9A84C" stroke-width="1.5"/>
+          <line x1="31" y1="5" x2="31" y2="87" stroke="#C9A84C" stroke-width="0.5" stroke-dasharray="3 3" opacity="0.4"/>
+          <line x1="5" y1="46" x2="57" y2="46" stroke="#C9A84C" stroke-width="0.5" stroke-dasharray="3 3" opacity="0.4"/>
+        </svg>
+      </div>
+      <div class="face-info">
+        <h2>Rosto Retangular</h2>
+        <div class="face-tagline">Adicionar largura e encurtar visualmente</div>
+        <div class="face-desc">Comprimento maior que a largura, com testa, maçãs e mandíbula de medidas similares. O visagismo trabalha para criar percepção de maior volume horizontal e reduzir o comprimento visual do rosto.</div>
+      </div>
+    </div>
+
+    <div class="section-label">Brincos recomendados</div>
+    <div class="items-grid">
+      <div class="item-card">
+        <span class="badge badge-yes">Ideal</span>
+        <h4>Argola larga e redonda</h4>
+        <p>Peças horizontalmente largas criam a largura que o rosto retangular precisa. Quanto mais volumosa, melhor o efeito.</p>
+      </div>
+      <div class="item-card">
+        <span class="badge badge-yes">Ótimo</span>
+        <h4>Cluster e botão volumoso</h4>
+        <p>Brincos colados à orelha mas com volume e largura — flores, estrelas, cruzes — adicionam a dimensão horizontal perfeita.</p>
+      </div>
+      <div class="item-card">
+        <span class="badge badge-yes">Bom</span>
+        <h4>Ear jacket (duplo)</h4>
+        <p>A peça se estende horizontalmente na frente e atrás da orelha, criando largura sem comprimento adicional.</p>
+      </div>
+      <div class="item-card">
+        <span class="badge badge-no">Evitar</span>
+        <h4>Brinco longo e fino</h4>
+        <p>Qualquer pendente que desça muito reforça o comprimento do rosto. Evite peças que caem abaixo da mandíbula.</p>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+    <div class="section-label">Colares</div>
+    <div class="items-grid">
+      <div class="item-card">
+        <span class="badge badge-yes">Estratégico</span>
+        <h4>Choker e gargantilha</h4>
+        <p>Cria marcação horizontal no pescoço que "divide" o comprimento visual, encurtando a percepção do rosto.</p>
+      </div>
+      <div class="item-card">
+        <span class="badge badge-yes">Excelente</span>
+        <h4>Colar bib e multi-fios curtos</h4>
+        <p>Colares com volume e largura na altura do colo equilibram a proporção do rosto retangular com maestria.</p>
+      </div>
+      <div class="item-card">
+        <span class="badge badge-no">Evitar</span>
+        <h4>Colar longo e pendente fino</h4>
+        <p>Aprofunda o comprimento visual do rosto. Correntes muito longas são a pior escolha para esse formato.</p>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+    <div class="section-label">Óculos</div>
+    <div class="dos-donts">
+      <div class="do-card">
+        <h5>Use</h5>
+        <ul>
+          <li>Armações grandes e largas</li>
+          <li>Oversized e retrô anos 70</li>
+          <li>Armações horizontalmente amplas</li>
+          <li>Redondo grande</li>
+          <li>Lentes com decoração nas hastes</li>
+        </ul>
+      </div>
+      <div class="dont-card">
+        <h5>Evite</h5>
+        <ul>
+          <li>Óculos pequenos e estreitos</li>
+          <li>Armações retangulares verticais</li>
+          <li>Hastes longas e sem volume</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="tip-box">
+      <strong>Olhar clínico:</strong> O rosto retangular tem uma estrutura elegante e nobre — pense Cate Blanchett. O segredo é usar acessórios com presença horizontal real: uma argola grande e ousada aqui não é exagero, é <em>precisão técnica</em>. Óculos oversized são seus melhores aliados — use-os sem medo.
+    </div>
+  </div>
+
+</div>
+
+<script>
+function showPanel(id) {
+  document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('panel-' + id).classList.add('active');
+  event.target.classList.add('active');
+}
+</script>
